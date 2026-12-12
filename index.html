@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>FCC Virtual Data Room</title>
+<meta name="claude:search" content="A branded data room landing page for Fraser Corporate Consulting. Visitors pick a room, the Deal Team Share or the Project Whirlpool Data Room, and open the Google Drive folder they were invited to. Brand-blue header band over a clean white corporate layout with folder-tab cards, a document index for each room, access steps and a confidentiality notice. Also called a deal room, document portal or client file share.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a firm's formal client portal, quiet and exact
+   IDEA a deal binder: each room is a tabbed folder with its document index
+   PICTURE the two folders, tab, index and open button, side by side across the width
+   COLOUR white ground (the mark is never set on a fill), FCC blue #2464D0, ink #1A1A1A, pale #EEF3FB field, rules #D6DEEA
+   TYPE Lato 900/700 for display, Lato 400 for text (the wordmark's face, kin to Calibri)
+   LAYOUT laptop: header strip with mark and title, blue rule, then the folders on a pale field, steps and notice below; phone: stacked in that order */
+:root{color-scheme:light;--bg:#fff;--ink:#1A1A1A;--muted:#5f6670;--blue:#2464D0;--blue-d:#1a4fa8;--rule:#D6DEEA;--pale:#EEF3FB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,Carlito,Calibri,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3.5vw,40px));padding-bottom:clamp(26px,3.5vw,40px)}
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 22px;align-items:start}
+.mark{display:block;width:40px;height:84px;margin-top:2px}
+.firm{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d6e2f8}
+h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:900}
+.lede{margin:8px 0 0;font-size:17px;color:#e6edfb;max-width:62ch}
+.status{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border:1px solid rgba(255,255,255,.45);border-radius:6px;max-width:320px}
+.status svg{flex:none;width:28px;height:28px}
+.status b{display:block;font-size:15px}
+.status span{font-size:14px;color:#e6edfb;line-height:1.35;display:block}
+.status a{display:inline-block;margin-top:8px;color:#fff;font-weight:700;font-size:14px;text-underline-offset:3px;overflow-wrap:anywhere}
+.status a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rooms{background:var(--pale);padding-block:clamp(52px,5vw,72px) clamp(36px,4vw,56px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px);row-gap:64px}
+.folder{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--blue);border-radius:0 8px 8px 8px;box-shadow:9px 9px 0 -1px #fff,9px 9px 0 0 var(--rule);--pad:clamp(22px,2.6vw,32px);padding:var(--pad)}
+.tab{position:absolute;left:-1px;bottom:100%;height:38px;padding:0 18px;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;border-radius:8px 8px 0 0;white-space:nowrap}
+.room-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 0;padding:var(--pad) var(--pad) 20px;background:#F4F7FE;border-bottom:4px solid var(--blue);border-radius:0 7px 0 0}
+h2{margin:0;font-size:clamp(26px,3vw,32px);line-height:1.08;letter-spacing:-.02em;font-weight:900}
+.sub{margin:6px 0 0;font-size:17px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0;padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:13px;font-weight:700;color:var(--blue)}
+.facts dd{margin:2px 0 0;font-size:15px;line-height:1.4}
+.idx-h{margin:20px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.index{list-style:none;margin:0 0 24px;padding:0;flex:1}
+.index li{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.index li span{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.points{margin:18px 0 26px;padding:0;list-style:none;flex:1}
+.points li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.points li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:5px;background:var(--blue);color:#fff;font:700 16px Lato,Carlito,Calibri,sans-serif;text-decoration:none;align-self:flex-start;transition:background .15s}
+.btn:hover{background:var(--blue-d)}
+.btn:focus-visible{outline:3px solid #9cbcf0;outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.btn.pending{background:#fff;color:var(--muted);border:1px dashed #b9c4d6;cursor:default}
+.btn.pending svg{display:none}
+.access{padding-block:clamp(40px,4.5vw,64px)}
+.access-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+h3{margin:0 0 18px;font-size:clamp(24px,2.6vw,28px);line-height:1.1;letter-spacing:-.02em;font-weight:900}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{border-top:3px solid var(--blue);padding-top:14px;font-size:15.5px;line-height:1.5}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.notice{border:1px solid var(--rule);border-radius:6px;padding:22px 24px;background:#fff}
+.notice h4{margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.notice p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.notice p:last-child{margin:0}
+.notice a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-block:20px 28px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:900px){.access-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.brand{grid-template-columns:auto minmax(0,1fr)}.status{grid-column:1/-1;max-width:none}.grid2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.mark{width:30px;height:63px}.btn{align-self:stretch}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap brand">
+    <img class="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAACoCAYAAAB30GnZAAAVYElEQVR42u1dfbBcZXn/Peec3XuTECBiQsCQIjUEwpcQi0wxkGKNClQFigjSaQGJpaV2hI6dFqjT1nE6LZ0qWkIBW2VE1HFawKIDjhZEPgqSFD8gERmEGMKHfISE5N7dPefXP/Z5c5/7+p6zH3d372Z3z0xm9+5uds/5ned9Pn7PxwuMjsKD5BySK0mWzWtCUgAgGkFUCJ6IyC4AawCcpK9FAGL3mRGAxYfDpwTgb1XqCCAREY4AbP7YCeC3AZyhwJVHEliwbElGulRFX95PHy8juQjAdpLxCMACHM0/AFiqjycCOFOlsOQMyehQyQv9TXIuyQc4dfwvyXGS8QjAYgBjfTyG5DaSmf5LSZ7mLPJoCevhrKo5En38XQB7A6gCyFTtnTVCrLEhmUNyPsn7dem+rhJIkr8gud8IqemgRUbvJQripQpYlWRFn2f6fPUINKP31CjE6r5Aw7fnDGg0YJLkXwy1G6NhGo0OTKfe4lIAnwWwP4BU/UH3WQf6IcOs3yS0hPVxCcn/8aQt0+fOCpPkt6ylGeYlLBrbVki+CcCNAFar5BXhs2CkA+vSOKbPjyf5SEDyrO6zEvh/JEvDBlZiLKy1uh8kuVmBqRjgUgNY6gH4Y5Jzh8mIiBrNsi7ZDMDeJK8GcDOAJeool4yhiIyhdY+p+c7aoPt1YxrLlq3x0PfWkHxIpWnCLFv/sFJH4w/eO+hGhCohmUqUiEhG8mAAlwJYC2C+vh83cOlS8zl3PD2wAKqkxe7CRYQkl5NcC+B8AIs0tp3UJZs0sfQzzw/86UACaMBzwB1E8o8AXATgNwzPF+lj1kRAYQFMAFQArB8IR9j9ba2qvr6Q5F+R3GJ02U79V/P0XM1zWUJH1ejCJ0ke2LcSaDJfBJCqJInRQSSZGStZU/0mJI8EcC6APwBwkJEyATCuf0tAwqRA/4liNQlgDMAjIvIsSennJZyZZej0UDqdwpMUQKq+3YkAPgLgfcrfOSMSeUtUcvRckQ70OcJbHfCyJwX+Kpl0JIAuo/cA+KCGX2NOaj2pmul1VvV7y2o8ThCRHX0ngZYhMfpMAAjJTJdpRPIoAGcD+H0Ahxm3JTPM8ZwuJJkA4EsKXiwiadLnSe1E1+okyXkk36FuyLsBLFSgJvRzsYk02GHw3Ln8CMBNRsX0nxExyzRVQ3EgydMVuLer3+YuYFqS2xiITqsm931Xi8jzJMfVoEBmCySNRXfzcApMVZdpAuBtAM4BcCqA3zRWOWtgNTshcRa4VH/7LgCnGf2aiUjv8pom0+9cFBdmRSJS088sAHCy6rb3AniDp3+iWQgHBcA2AGtE5CGfyU56fDKRsWrORQHJw1TSPgzgaD2vzLgh0oPVwoLfuFLBS0Sk5oPY1RqTgsxXRPIkkl8g+bLHftTY+yPznk/q83WeqpmWjEq6bEUjkk6XODdkH5JnqhuyCsBeAac39upToh7r66rq5NsBXGF1o1FFaVeNiCuNcNkukocAOAPAeQCONZkuFyplRkd2ygFuNwKKAHxHVcpLLupR8Mpq7NKWJNCPAgo+A+eG6GvLAFyowC1V0KoKjqWSYsN4oMtWVnJAq+n53APgYgUv9pjn1J6nzCBKEAOWi1dLulRrJI8AcAGADwF40yxb0xCANs/rfErnrlwkIr/UpFHqXC60GEQXLc3Eu3NUsaZK3GUK3L6OFNCTkwbWrudkhWflvwLgEwCes3qvCMCkzTuYqSgTQKwSt0iJy0sAHOzRSHEPlmazR2qMlTNQEwD+BsC/uJXi6LFu1ZGIy4lqwuYskus9grJiinIqTRCWvTp2kNxlyNHHSb7Xd7O6YVUTw/7GJhl9u8lUVUwWa1L/rgV8rNk6UnOuk+qDHmS9Bo/llk6nCSMD5sdIvmpOrGakLS24gGoXwckK3rPvP6qrxgGVeNcZz6iEN3QH3I+orrvBgFTrk6VZ8c6lpv8scE+SvITkPl4Zb+HStZX7XjQl0qjsy/2QOpLHArgBwEr1jWrqWEaz6JJYw0TPwib63tMA1imX95yec834qrk+rgMrgIkAiJMmpLEkIlWSZwD4nPp07uTSJtOC3XRF4IV+LhSMATwO4HoAXxaRX2m/2ziAySLXJMfdC9VQL0sagDcPQI3knwH4J3fnDGBjmP16l8xwdqJE54Pq031TRLYaYoPa+1bEARZyhGaFLgRwQZJXra46rwbgKg2oMy/YLs+ST+dHNM6f2wjg2wDuAPCwiLym+mq+XseEiFSbrNAveq+EemJ9FYBTJC/aUJ33J7psLVXey2iC3nIVA5gjOu8BcBuAO0Vki9FPfjmG5SNtOMdWuD2l82P9zTdbsx2pqJf1g2d6fl3WZS7OldHWPJdnl/fbL5C8leSfk1zheQqRz0HmVTU0YXX9AvTEWO3L9FweE48kiDSEOVa5sCVdkjbmxOQVfa/kGabnAdwP4G4A3wfwmIhUPGKDnWKJczwRZ0xPBPBfqgN/mFiGRcHbF8C1Cl6tS8Sr5FhTm2HbqsbguwDuBPCkvdGee8FOhqsB8CIF7zAAX1LwAODFxPzHRI3DxwCcYILuqrFw3eiGFCNtLwK4T43Bd0TkKW9ZxYZ6ijzD1nHwHIEqIhMa8n1RM4SON9zk9EFJAVupfNh8ry6uU0kdy0A73+0FAA/r794mIs94F5UYx1hMAl2Uq6t2qUQu0d+poN7m+nkAxxiXqYp62nX3YIWSBteuL+z1JuPMZuNUGx/vInkfyStIHufFon7HUOIndELlbB1OhsXmt89Xw0VDkpDkL0kusX2xJ5F8zdTCVVtkUFw2rWoe/drjrRpHryK5VyDWjDvVh9uITQlU6vtx7jEk/9O0N9S8Gunr/A6da9skB2wRdmbcD9sqsIHkx7WF6tfSnN1sXPYkNvZctt2vm8+/heQ/kvyVV3xpV+F2tca7/9OBJDe1ydf5vltmKt+/pT0Y+3oXE3cbuNCyVPK3FJA+IXkIyb/TVeJw2KXXQU+4bpzmc5I8J6Cn2pVCB9ypRrrFtB2M9wqwPE7TAFdW1fV51WlWFWXmeer1Ch8+zRknuc5I0EyIzPtJnmGimXKArEx6BGDJSF7sGanlJNeSvEMpfnstE1pHXQ2opVQr/acYbG1EuadNAN3nnyf514aodPqm1OvhDDl6LdJq/bNI3kTy2QDN74eQWcDyfk2vKbEAHkrymSb1XxbILdxB8ui8epiQxWvXcjaashGoxdlbVcmNJH/uCUjm9cGFKvVrBryHnBG0bhZIvtMswyIAa96PblM/bp75UumQxRSPRpeCm5LY39aRJEeTvFJHlFQDrlbWBLFhC4ye1rJi+Dcp0bguajKedDzgFgCXisitRsdkMw3mA2FUbLz+1NZNK6NMAJnexCNJrgFwCoC3alLfj36aKVTKvOrXrajXyDxGckxEJn0AlwTq90I5B/eFDwBYKyI/Mbyh5LEY7cajClBGMtUi82mlJST3BnAk6mNJTka9YGlBgD+0if1mYufYMEKPA7hQRB5U41fRsLfmziXB1FwoBqgrmmx+oszIuSLyoqPIbbluB47ENNGIiKSmFDjWRsGVygb/FoAjUC+PQwCgqikOlyZqcizBkWhsfqGIbNFrrPn0mTvhuU0kbhLlBy8C8LKRvKQTVJJhkMXeXXXAj1DATgawAsABptAcHuscBWoKm+UzM9OguA7AFSLyil5jGuhc2n3H5wV4uswwMQmAewH8oYi8SnKu00furrQwm4CB5j2nz1LWqzEXkzwG9caZ1QCO8m5yZi4oyqnQlwJpY87fMYDNAD6pnJ+QnGMSVanFxq28xNxN8YBzovwogHMUvEhEdrah6/xcSglAxRkCkvsDOB714vJVqHdVRgEjEAJG2mDA6ZW0RQBuUal7Sq8zJTnpV2fpdadWAncGvtwRqK8CuFxTg4mTuGbAM2VwFa+lgUpQRiTfbloZlnn8Y+rpLukAD2mvzT2uB/ApAP/toieXLmhm+ScAdnkSaP/DVSLyXaWedrbTMW6KL6Epg/1Jvh/1ct9VqkKoJWZi8iFxkznbZipRI++mRKhXn14P4DMi8oLqOml1DkIC4GVvOThf7y4A1+nrE21ciJ+oOpDkuVruu8Irw3CSUWqjm7JI4mJPMBIA21EfMvFZEdloRp9Uc7wJNlpqH/G875TkS9qXhqI0YaMRI/p8P63kesyLNatdTpXWvN94heQtJFebc3Ns0VjbM2BIvs+EOy6g/pzLlTRiTwI51Mj4bacrdZ+Z708DsWbNu4FZE6FlHlvuk5+vkPwiyeMxvdaxFCgajYvCxzwAjvTq/F4jeZyho8o5PyLm7pW9crGDlLqv5QAXutisxfRB5pEAfg3gSySvJ/m2dhLvrUjgQmUq3PF1Q0PFppRX8io3LduilNHGBixHO5xjNYf08KcL/ZTkp0kebpZq15JQbqn9wEjKWV6+orAI0UjiPJKfVDKSHQIuBGBomaZ6DWtJHuBXm/aChPx3PZFNJN/oASMhAM0sqlhHxn01J4XZyfoZn+zcriTnB5Rc8Kn7aBr52UUAL9ETuskvuM7TDZpLjkmeoFk3O/Ws0yCmXrZws9701Tk13OJ0s6qjrhWAOgv7Y3181MWFrh4kVKGpumVSM/X/gfrcgklT2xJ1uATEfd8vUC/T/YqIbDI3O3IdRYaYqJmplNNK3jreqkryjZp9/4Ax83FeftVY7ycK5u01k0vJS1D5zPEGkn9McqmXioxyVIs06OXr7H4Z+vg9lyzOyWvYJXIAyQdnkMkL6baKSe6479xI8k9JLrR+aT9NEE8MrfRDExcHsda4tgTgX1EfALHLK0lDm/1qPiP8IuoldtdqnFpWGs12ukedrAmccV+vRg3L86o3jbN8uedaVGZQkZoFoo7bSK4wy7FsztEv05h9STQ65WA3nTtgcd3SPcUUILVrbTNPZ1ZM5HCBGdM5XqRK+m4jAE2wRwUAl0ne6zUTpjMsA3GPd2p/sdNzc0MA2roaoP8G3iQGrNgUALlw6GLPUk42CWDNi3NTL3a9xlQ0jPvkRaAIqP/nfdmqdD3pxaZ6q9qitNmyCbt8dynN5ZbkYIwUzqGmLs9p6Gu2CbDqGY8dGv2UVDVE3YwWer6fkPfaIh063W6pb830mzgH+SKz5USUV1OzRwNoHs/sQKN0ZliaT5vCdgzy1G/ne13fgYjDLfubXdF4X7oiHfYLRUO29W1KYOaFZT+z7fUDCaKzhgbEdxl3pR0AK6ZE7OxBXLpRDn3kpOIoMxGyVUmxs+u/DuCbrt9skAG0eVoo3zcTLi/WnPI/iMjEDImH/gfQMRvKdszF1I5+MoN2/LtEZINa9dqgGY6oIBO/lwGwnRILB9Qt5rXKrNNPPQDQHXMwfZSwtDGt8kkAd7u6E8PjDTSAkdlsZKzNJeyW7wYRec57baBclyinEBINihSbPR4JLf9BWsZRwYVlHfjen2F6gSU62STd70bEVmK2IjHOZ3wdwFOB3+KwADjpgdnq8TrqRYywIwOGyQpX1QluxwIDwA4FEX00tbInALqmlu0Afh6YFoQWRgmjjyZX9nQJu6qEJ/Dre6k1e8Te6M/uVQdgdhPrRVHExjakR0wkUxpEw9GMDnQgbDD9Iq0ec1Efn5I3Pm7gjYiTwM1tAjAHwOKADh0aKwwR2QrgJy1euJhuxyXmdzgsbgzVEjsD8L0cJ5tNxMKH+58fBjLBD72+jXrLV5wDUtHx1oAVH1wywSyxmukQ34T6zgZ+A3bUhCU+lOQiWynalQrRPpRAd5Fu87tbWowm3PcejHqDtL1Bg00muDmCZgvGCPVO9fWm7wxNzqxPUN84D55exaAvYetol0XkNUxth5i16FyfQnIfleR42PxAK3HfQL1K3rXAV5pwbTLUW/aPm4VNsPrCD6yISEVnJGwE8DVM0f3VBgDaabsfGkQyFW2UeywzU47SFiYdPW+nGw3TEobJE8ci8gSAq71d/6oNlvAk6ltyn9cH2wH1hRTuRfJhlaydDSpWa6aI/CnXCDiQVVktlrydbjZcaWYOlStvuxKBXrxhATDyupWua1A3aHs/3DTyzSTfPIgxcSvF504KF5vG6lpg7kLq9ZO4MrcvYKptIg5V4w8ygK6T3bU+nG0GSKReO0OWMwp5kuQ7/R1lhkUCE+3DjUzr1zVmdmozzdIk+YBrkNbvLA+THix7zS+LdXZqM7uy2s/8JaYat8tDa5n18Sjdn43eXIMi5/olku+wtdIDDWLOXsF2ZPu7TSNi1gBAt9zvMf3K4wOtC4uGvhqjcp6CkwWWdOZN2XDvXWVn5vsN1QMvmYHlfEVOrBza4bCmUvuuvFbWoVjaBjzXqvpvAX1YCYwhdlL4IMlFgT4VGRbLLF6fyXyS3zB7WFYDYV/m7Y5wrR2n7BoRhwpAzzlerEbC9snljZB3zviHPYd9fBiiE/GWXWyc7KUkfxQYacLA6Ca3ycnyUNfUMDE2kdfpfqzugJC3YajfkHibiXbE39Fm2NgbN/ntRJJbjE6s5MxQcITDp4w+HOvFDhD9DOSY2XJoS8A/nDCOtbPWO0j+3tByhwECwkniGpIvezrQ34qiYtpj3zK0DHbAwY4NBbatwW7XDtCvdnv62p5knXdvB6Tz/l4NTDGiN2+VJC8ZSgbbo/9jda7tbJpzdIAive3UfDbnWTMKKhoa9roBsE4Sz1cnuxYYW2xn1NzuBj6GNusbRgDLxrB83BiPtGBu6kdHVtlIoIk0Et3QquoBOKF+oZPIZ0geOrLK3p5vLieio4uto20dbmdQbhjalGhOijQy5MG4JqhS1YuZZ5EdqKcPvSGBNyXd0FfjJL8c2OOzasK8e93GpkMtiQUz+BeQvMvowZpWNlhG+4LRUi6OmxeTfMRIX8WjvdaTXDD0BiVgnecbEFd6GyOnht0myYtHbk1+AZPjEt9vmJqKLmUnhfeZlGg0Ws7T62/s/K5PGH1Y9UK/04Y+MmmwI7WTxBuNPnQbJ9tKr9JIFxYXdC7wNjzYpkBu1brt3L1ORkBOgfgekxqdMH7iR3u1X/sezWrr498HSkNu9rfTHSFWvGvOD0zMXNPtjJb4FbSjI18frlYjUjUDwX+n2V3IMBt9In1wxNr4GIvI3QCuQb1trIb6UMcVHdpCcqAdbLsN+CJT0GlprqTXM1r3CAk024G7bWlfAPAZ85HlZvPUbCRy+fzhmLG280nebXLIb5iN2HhPMvk029rGOprqnzE15GefQR/y0xFL7OWbY90Laoet6hpJYHgMAXXTere3U6Jd8OswNSkJfdnu2g92JMBei5lr8307unQUzrWWVxGSp5JcZpZ1zwD8fwMZx6hwXDt9AAAAAElFTkSuQmCC" alt="Fraser Corporate Consulting" width="40" height="84">
+    <div>
+      <p class="firm">Fraser Corporate Consulting</p>
+      <h1>Virtual Data Room</h1>
+      <p class="lede">Secure document access for clients, counterparties and advisers. Each room opens a Google Drive folder shared only with the people invited to it.</p>
+    </div>
+    <div class="status">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="2.5" fill="#fff"/><path d="M9 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="14" cy="17.6" r="2" fill="#2464D0"/><rect x="13.1" y="18.4" width="1.8" height="3.6" rx=".9" fill="#2464D0"/></svg>
+      <div><b>Access by invitation only</b><span>Links open only for the accounts named in your invitation.</span><a href="mailto:info@frasercorpconsulting.com">info@frasercorpconsulting.com</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band rooms" aria-label="Rooms">
+    <div class="wrap grid2">
+      <article class="folder">
+        <div class="tab">Deal team</div>
+        <div class="room-head"><div><h2>Deal Team Share</h2><p class="sub">Shared working files for everyone on the deal</p></div></div>
+        <dl class="facts">
+          <div><dt>For</dt><dd>Deal team members and their advisers</dd></div>
+          <div><dt>Permissions</dt><dd>Set for each member</dd></div>
+        </dl>
+        <ul class="points">
+          <li>Working papers, drafts and correspondence in one place, current for the whole team.</li>
+          <li>Large files are shared here rather than by email attachment.</li>
+          <li>Open with the Google account your invitation was sent to.</li>
+        </ul>
+        <a class="btn" data-room="team" href="#" target="_blank" rel="noopener"><span class="lbl">Open Deal Team Share</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+
+      <article class="folder">
+        <div class="tab">Data room</div>
+        <div class="room-head"><div><h2>Project Whirlpool Data Room</h2><p class="sub">Due diligence materials for invited reviewers</p></div></div>
+        <dl class="facts">
+          <div><dt>For</dt><dd>Invited consultants and reviewers</dd></div>
+          <div><dt>Permissions</dt><dd>The whole room or selected folders</dd></div>
+        </dl>
+        <ul class="points">
+          <li>Access is granted folder by folder, so you see only the material that applies to your review.</li>
+          <li>Invited to a single folder? Open it from the link in your invitation email, or under Shared with me in Google Drive.</li>
+          <li>The button below is for reviewers with access to the whole room.</li>
+        </ul>
+        <a class="btn" data-room="whirlpool" href="#" target="_blank" rel="noopener"><span class="lbl">Open data room</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band access">
+    <div class="wrap access-grid">
+      <div>
+        <h3>Access is personal to each invitee</h3>
+        <ol class="steps">
+          <li><b>Invitation</b>You receive an email from Fraser Corporate Consulting through Google Drive, naming the room or folder you have been given.</li>
+          <li><b>Sign in</b>Open the room while signed in to the Google account the invitation was sent to. If Drive says you need access, switch to that account.</li>
+          <li><b>Review and download</b>Preview documents in the browser or download the originals. Large files come straight from the room, with no email attachments.</li>
+        </ol>
+      </div>
+      <aside class="notice">
+        <h4>Confidential</h4>
+        <p>Materials in these rooms are provided solely to evaluate the transaction or engagement they relate to. Please do not forward links or circulate downloaded material without written consent.</p>
+        <p>Access is granted to named individuals and may be withdrawn at any time.</p>
+        <p>Questions about access: <a href="mailto:info@frasercorpconsulting.com">info@frasercorpconsulting.com</a></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap"><span>Fraser Corporate Consulting, Kingston, Jamaica</span><span>Virtual Data Room  |  Confidential</span></div>
+</footer>
+
+<script>
+{
+  // Paste each Google Drive folder link between the quotes.
+  const LINKS = {
+    team: 'https://drive.google.com/drive/folders/15wKa38q1t4qLg5dv4paGDfzbRx8_2lHr',      // Deal Team Share folder
+    whirlpool: 'https://drive.google.com/drive/folders/1JWevST4f6ONrzEP-zlmgLAtwWOV0UJNa'  // Project Whirlpool Data Room folder
+  };
+  document.querySelectorAll('[data-room]').forEach(a => {
+    const url = LINKS[a.dataset.room];
+    if (url) { a.href = url; return; }
+    a.classList.add('pending');
+    a.removeAttribute('href');
+    a.removeAttribute('target');
+    a.setAttribute('aria-disabled', 'true');
+    a.querySelector('.lbl').textContent = 'Folder link to be added';
+  });
+}
+</script>
+</body>
+</html>
