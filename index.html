@@ -40,8 +40,9 @@ h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02e
 .room-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 0;padding:var(--pad) var(--pad) 20px;background:#F4F7FE;border-bottom:4px solid var(--blue);border-radius:0 7px 0 0}
 h2{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em;font-weight:900}
 .sub{margin:6px 0 0;font-size:17px;color:var(--muted)}
-.upd{margin:10px 0 0;font-size:14px;color:var(--muted)}
-.upd b{color:var(--blue);font-weight:700;white-space:nowrap}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.upd{margin:0;font-size:12.5px;color:#8a9099}
+.upd b{font-weight:400;color:inherit;white-space:nowrap}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0;padding:18px 0 14px;border-bottom:1px solid var(--rule)}
 .facts dt{font-size:13px;font-weight:700;color:var(--blue)}
 .facts dd{margin:2px 0 0;font-size:15px;line-height:1.4}
@@ -71,10 +72,10 @@ h3{margin:0 0 18px;font-size:clamp(24px,2.6vw,28px);line-height:1.1;letter-spaci
 .notice a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--rule);padding-block:20px 28px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-@supports (grid-template-rows:subgrid){@media(min-width:761px){.grid2{grid-template-rows:repeat(4,auto);row-gap:0}.folder{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.folder .btn{justify-self:start;align-self:end}}}
+@supports (grid-template-rows:subgrid){@media(min-width:761px){.grid2{grid-template-rows:repeat(4,auto);row-gap:0}.folder{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.folder .foot{align-self:end}}}
 @media(max-width:900px){.access-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.brand{grid-template-columns:auto minmax(0,1fr)}.status{grid-column:1/-1;max-width:none}.grid2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:18px}}
-@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.mark{width:30px;height:63px}.btn{align-self:stretch}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.mark{width:30px;height:63px}.foot{align-items:stretch}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
@@ -99,7 +100,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="wrap grid2">
       <article class="folder">
         <div class="tab">Deal team</div>
-        <div class="room-head"><div><h2>Deal Team Share</h2><p class="sub">Shared working files for everyone on the deal</p><p class="upd">Last updated <b>12 December 2026</b></p></div></div>
+        <div class="room-head"><div><h2>Deal Team Share</h2><p class="sub">Shared working files for everyone on the deal</p></div></div>
         <dl class="facts">
           <div><dt>For</dt><dd>Deal team members and their advisers</dd></div>
           <div><dt>Permissions</dt><dd>Set for each member</dd></div>
@@ -109,12 +110,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <li>Large files are shared here rather than by email attachment.</li>
           <li>Open with the Google account your invitation was sent to.</li>
         </ul>
-        <a class="btn" data-room="team" href="#" target="_blank" rel="noopener"><span class="lbl">Open Deal Team Share</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="foot"><a class="btn" data-room="team" href="#" target="_blank" rel="noopener"><span class="lbl">Open Deal Team Share</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="upd">Last updated <b>12 December 2026</b></p></div>
       </article>
 
       <article class="folder">
         <div class="tab">Data room</div>
-        <div class="room-head"><div><h2>Project Whirlpool Data Room</h2><p class="sub">Due diligence materials for invited reviewers</p><p class="upd">Last updated <b>12 December 2026</b></p></div></div>
+        <div class="room-head"><div><h2>Project Whirlpool Data Room</h2><p class="sub">Due diligence materials for invited reviewers</p></div></div>
         <dl class="facts">
           <div><dt>For</dt><dd>Invited consultants and reviewers</dd></div>
           <div><dt>Permissions</dt><dd>The whole room or selected folders</dd></div>
@@ -124,7 +125,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <li>Invited to a single folder? Open it from the link in your invitation email, or under Shared with me in Google Drive.</li>
           <li>The button below is for reviewers with access to the whole room.</li>
         </ul>
-        <a class="btn" data-room="whirlpool" href="#" target="_blank" rel="noopener"><span class="lbl">Open data room</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="foot"><a class="btn" data-room="whirlpool" href="#" target="_blank" rel="noopener"><span class="lbl">Open data room</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="upd">Last updated <b>12 December 2026</b></p></div>
       </article>
     </div>
   </section>
