@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>FCC Virtual Data Room</title>
-<meta name="claude:search" content="A branded data room landing page for Fraser Corporate Consulting. Visitors pick a room, the Deal Team Share or the Project Whirlpool Data Room, and open the Google Drive folder they were invited to. Brand-blue header band over a clean white corporate layout with folder-tab cards, a document index for each room, access steps and a confidentiality notice. Also called a deal room, document portal or client file share.">
+<meta name="claude:search" content="A branded data room landing page for Fraser Corporate Consulting. Visitors pick a room, such as the Deal Team Share, the Project Whirlpool Data Room or Project Fusion, and open the Google Drive folder they were invited to. Brand-blue header band over a clean white corporate layout with folder-tab cards, a document index for each room, access steps and a confidentiality notice. Also called a deal room, document portal or client file share.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a firm's formal client portal, quiet and exact
    IDEA a deal binder: each room is a tabbed folder with its document index
-   PICTURE the two folders, tab, index and open button, side by side across the width
+   PICTURE the room folders, tab, index and open button, side by side across the width
    COLOUR white ground (the mark is never set on a fill), FCC blue #2464D0, ink #1A1A1A, pale #EEF3FB field, rules #D6DEEA
    TYPE Lato 900/700 for display, Lato 400 for text (the wordmark's face, kin to Calibri)
    LAYOUT laptop: header strip with mark and title, blue rule, then the folders on a pale field, steps and notice below; phone: stacked in that order */
@@ -34,7 +34,8 @@ h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02e
 .status a{display:inline-block;margin-top:8px;color:#fff;font-weight:700;font-size:14px;text-underline-offset:3px;overflow-wrap:anywhere}
 .status a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .rooms{background:var(--pale);padding-block:clamp(52px,5vw,72px) clamp(36px,4vw,56px)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px);row-gap:64px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);max-width:680px;gap:clamp(24px,3vw,40px);row-gap:64px}
+@media(min-width:1080px){.grid2{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px}}
 .folder{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--blue);border-radius:0 8px 8px 8px;box-shadow:9px 9px 0 -1px #fff,9px 9px 0 0 var(--rule);--pad:clamp(22px,2.6vw,32px);padding:var(--pad)}
 .tab{position:absolute;left:-1px;bottom:100%;height:38px;padding:0 18px;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;border-radius:8px 8px 0 0;white-space:nowrap}
 .room-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 0;padding:var(--pad) var(--pad) 20px;background:#F4F7FE;border-bottom:4px solid var(--blue);border-radius:0 7px 0 0}
@@ -72,7 +73,7 @@ h3{margin:0 0 18px;font-size:clamp(24px,2.6vw,28px);line-height:1.1;letter-spaci
 .notice a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--rule);padding-block:20px 28px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-@supports (grid-template-rows:subgrid){@media(min-width:761px){.grid2{grid-template-rows:repeat(4,auto);row-gap:0}.folder{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.folder .foot{align-self:end}}}
+@supports (grid-template-rows:subgrid){@media(min-width:1080px){.grid2{grid-template-rows:repeat(4,auto);row-gap:0}.folder{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.folder .foot{align-self:end}}}
 @media(max-width:900px){.access-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.brand{grid-template-columns:auto minmax(0,1fr)}.status{grid-column:1/-1;max-width:none}.grid2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.mark{width:30px;height:63px}.foot{align-items:stretch}}
@@ -100,7 +101,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="wrap grid2">
       <article class="folder">
         <div class="tab">Deal team</div>
-        <div class="room-head"><div><h2>Deal Team Share</h2><p class="sub">Shared working files for everyone on the deal</p></div></div>
+        <div class="room-head"><div><h2>Deal Team Share</h2><p class="sub">Shared working files for everyone on Project Whirlpool</p></div></div>
         <dl class="facts">
           <div><dt>For</dt><dd>Deal team members and their advisers</dd></div>
           <div><dt>Permissions</dt><dd>Set for each member</dd></div>
@@ -126,6 +127,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <li>The button below is for reviewers with access to the whole room.</li>
         </ul>
         <div class="foot"><a class="btn" data-room="whirlpool" href="#" target="_blank" rel="noopener"><span class="lbl">Open data room</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="upd">Last updated <b>12 December 2026</b></p></div>
+      </article>
+
+      <article class="folder">
+        <div class="tab">Client room</div>
+        <div class="room-head"><div><h2>Project Fusion</h2><p class="sub">Shared files for the client engagement</p></div></div>
+        <dl class="facts">
+          <div><dt>For</dt><dd>The client team and FCC advisers</dd></div>
+          <div><dt>Permissions</dt><dd>Set for each member</dd></div>
+        </dl>
+        <ul class="points">
+          <li>Reports, working papers and correspondence for the engagement in one place.</li>
+          <li>Large files are shared here rather than by email attachment.</li>
+          <li>Open with the Google account your invitation was sent to.</li>
+        </ul>
+        <div class="foot"><a class="btn" data-room="fusion" href="#" target="_blank" rel="noopener"><span class="lbl">Open Project Fusion</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h9M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="upd">Last updated <b>12 December 2026</b></p></div>
       </article>
     </div>
   </section>
@@ -159,7 +175,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   // Paste each Google Drive folder link between the quotes.
   const LINKS = {
     team: 'https://drive.google.com/drive/folders/15wKa38q1t4qLg5dv4paGDfzbRx8_2lHr',      // Deal Team Share folder
-    whirlpool: 'https://drive.google.com/drive/folders/1JWevST4f6ONrzEP-zlmgLAtwWOV0UJNa'  // Project Whirlpool Data Room folder
+    whirlpool: 'https://drive.google.com/drive/folders/1JWevST4f6ONrzEP-zlmgLAtwWOV0UJNa', // Project Whirlpool Data Room folder
+    fusion: ''     // Project Fusion folder
   };
   document.querySelectorAll('[data-room]').forEach(a => {
     const url = LINKS[a.dataset.room];
